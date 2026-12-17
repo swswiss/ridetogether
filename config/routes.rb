@@ -113,6 +113,12 @@ Rails.application.routes.draw do
 
   end
 
+  get    "wahoo",            to: "wahoo#show",       as: :wahoo
+  get    "wahoo/connect",    to: "wahoo#connect",    as: :wahoo_connect
+  get    "wahoo/callback",   to: "wahoo#callback",   as: :wahoo_callback
+  delete "wahoo/disconnect", to: "wahoo#disconnect", as: :wahoo_disconnect
+  patch  "wahoo/profile",    to: "wahoo#update",     as: :wahoo_profile
+
   get "my_groups", to: "groups#my_groups"
   resources :routes, only: [:index, :new, :create, :destroy]
   resource :profile, only: [:show, :edit, :update]

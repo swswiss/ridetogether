@@ -5,6 +5,7 @@ Rails.application.configure do
 
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
+  config.hosts << "1885-2a02-2f08-7403-bd00-950b-8e15-fdb6-7014.ngrok-free.app"
 
   # Do not eager load code on boot.
   config.eager_load = false
