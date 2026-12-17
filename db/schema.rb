@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_30_114027) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_175742) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -151,7 +151,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_30_114027) do
     t.string "password_digest", null: false
     t.string "role", default: "user", null: false
     t.datetime "updated_at", null: false
+    t.string "wahoo_access_token"
+    t.string "wahoo_refresh_token"
+    t.datetime "wahoo_token_expires_at"
+    t.bigint "wahoo_user_id"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["wahoo_user_id"], name: "index_users_on_wahoo_user_id", unique: true
   end
 
   add_foreign_key "event_participations", "events"
